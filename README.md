@@ -61,3 +61,8 @@ Entrada SHA-256: `29fc1ecf17b06945ec2c1cfe03290269c3c178c856ad987befd34a4fece7d0
 Lista esperada SHA-256: `0cc065c0f501ec13dfe65d7088456f82fd1a0becb45a83498e3b935b7931bd5c`. Contiene 785,051 ocurrencias (7.850509 %). Se conservan los saltos de línea LF para que la huella coincida entre Windows y Linux.
 
 Se mide desde el arreglo cargado en memoria principal hasta que las marcas están disponibles en esa memoria. En MPI se incluyen reparto y recuperación y se toma el máximo entre rangos. En CUDA se incluyen las dos transferencias y el kernel sincronizado. Generación, lectura, reservas previas, recuento de marcas, escritura e impresión quedan fuera. Para comparar repeticiones, usar la mediana de cada modalidad.
+
+
+## Preparación de las demostraciones
+
+`Demostracion.ps1` muestra el equipo y los nombres al inicio y al final, imprime el SHA-256 y el conteo de la entrada común, y comprueba la lista completa al terminar. Para usarlo, coloca los ejecutables de Windows en `bin/` con los nombres `secuencial.exe`, `openmp.exe` y `mpi.exe`. Usa `-Modalidad Secuencial`, `-Modalidad OpenMP` o `-Modalidad MPILocal`. El modo `MPI` requiere `-ArchivoNodos` con cuatro IPv4 reales (coordinador primero) y `-EjecutableMPI` con la ruta UNC compartida. CUDA se demuestra con el cuaderno actualizado.
